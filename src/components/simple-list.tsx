@@ -4,7 +4,8 @@ import { PlusOutlined, DeleteOutlined } from '@ant-design/icons';
 
 import SimpleCard from './simple-card';
 import { Draggable, Droppable } from 'react-beautiful-dnd';
-import type { ICardData, IListData } from '../mocks/data';
+import type { ICardData, IListData } from '../types/todo';
+import { useTodoContext } from '../contexts/todo.context';
 
 
 interface SimpleListProps {
@@ -14,6 +15,7 @@ interface SimpleListProps {
 }
 
 export default function SimpleList({ listItem, index, cards }: SimpleListProps) {
+  const { toggleOpenAddCardModal } = useTodoContext();
 
   const confirmDelete: PopconfirmProps['onConfirm'] = (e) => {
     console.log(e);
@@ -39,7 +41,7 @@ export default function SimpleList({ listItem, index, cards }: SimpleListProps) 
                 extra={
                   <>
                     <Tooltip title="Add to card" >
-                      <Button shape="circle" icon={<PlusOutlined />}  className="mr-5" />
+                      <Button shape="circle" icon={<PlusOutlined />} className="mr-5" onClick={() => toggleOpenAddCardModal(listItem.id)} />
                     </Tooltip>
 
                     <Popconfirm

@@ -1,25 +1,12 @@
-import React from 'react';
 import AvatarIcon from './assets/images/avatar.png';
 import { DragDropContext, Droppable } from 'react-beautiful-dnd';
-
 import SimpleList from './components/simple-list';
-import { board, type IBoard } from './mocks/data';
-
+import { useTodoContext } from './contexts/todo.context';
+import AddCardModal from './components/add-card-modal';
+import { Button } from 'antd';
 
 function App() {
-  const [dataSource, setDataSource] = React.useState<IBoard>(board)
-
-  // using useCallback is optional
-  const onDragEnd = (e) => {
-    /*...*/
-    console.log('onDragEnd: ', e)
-
-    // TODO: move list
-
-    // TODO: move card same list
-
-    // TODO: move card different list
-  };
+  const { dataSource, onDragEnd } = useTodoContext();
 
   return (
     <>
@@ -67,7 +54,6 @@ function App() {
                   {dataSource.columns.map((columnId, columnIndex) => {
                     const listItem = dataSource.lists[columnId];
                     const cards = listItem.cards.map(cardId => dataSource.cards[cardId]);
-
                     return (
                       <SimpleList 
                         key={listItem.id}
@@ -82,11 +68,11 @@ function App() {
               )}
             </Droppable>
           </DragDropContext>
-          {/* <SimpleList /> */}
-          {/* <SimpleList /> */}
-        
+          <Button>Add new list</Button>
         </div>
       </main>
+
+      <AddCardModal />
     </>
   )
 }

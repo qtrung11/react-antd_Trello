@@ -1,7 +1,7 @@
 import { Card, Avatar } from 'antd';
 import { EditOutlined, SettingOutlined, DeleteOutlined } from '@ant-design/icons';
 import { Draggable } from 'react-beautiful-dnd';
-import type { ICardData } from '../mocks/data';
+import type { ICardData } from '../types/todo';
 
 const { Meta } = Card;
 
@@ -36,8 +36,8 @@ export default function SimpleCard({ card, index }: CardProps) {
           >
             <Meta
               avatar={<Avatar src="https://api.dicebear.com/10.x/lorelei/svg?seed=8" />}
-              title="Card title"
-              description="This is the description"
+              title={card.title}
+              description={card.description}
             />
           </Card>
         </div>

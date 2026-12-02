@@ -1,29 +1,4 @@
-export interface IListData {
-  id: string,
-  title: string,
-  description: string,
-  cards: string[]
-}
-
-export interface ICardData {
-  id: string,
-  title: string,
-  description: string,
-}
-
-export interface IList {
-  [key: string]: IListData
-}
-
-export interface ICard {
-  [key: string]: ICardData
-}
-
-export interface IBoard {
-  columns: string[],
-  lists: IList,
-  cards: ICard
-}
+import type { IBoard } from "../types/todo";
 
 export const board: IBoard = {
   columns: ['list1', 'list2'],
@@ -45,17 +20,17 @@ export const board: IBoard = {
    'card1': {
       id: 'card1',
       title: 'card1',
-      description: '',
+      description: 'card1 description',
     },
     'card2': {
       id: 'card2',
       title: 'card2',
-      description: '',
+      description: 'card2 description',
     },
     'card3': {
       id: 'card3',
       title: 'card3',
-      description: '',
+      description: 'card3 description',
     },
   }
 }
